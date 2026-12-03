@@ -1,0 +1,22 @@
+# Binaries
+/karasu
+/karasu-*
+*.exe
+*.out
+*.test
+
+# Coverage
+coverage.out
+coverage.html
+
+# Logs & local dev configs
+*.log
+dev-config.toml
+sandbox/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

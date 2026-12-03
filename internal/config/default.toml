@@ -1,0 +1,140 @@
+# Karasu (烏) — Smart MIME-Type Download Organizer configuration
+
+[general]
+watch_dir = "~/Downloads"
+log_file = "~/Downloads/karasu.log"
+fallback_dir = "~/Downloads/Misc"
+debounce_seconds = 0.8
+use_trash = true
+header_bytes = 2048
+ignored_extensions = [".crdownload", ".part", ".tmp", ".download"]
+extension_fallback = true
+max_log_size_mb = 5
+max_log_backups = 3
+
+[gc]
+enabled = true
+check_interval_hours = 6
+max_age_days = 7
+target_dirs = ["~/Downloads/Software/Installers"]
+
+[mime_aliases]
+"application/x-dosexec" = "application/vnd.microsoft.portable-executable"
+"application/x-msdownload" = "application/vnd.microsoft.portable-executable"
+"application/x-dos-executable" = "application/vnd.microsoft.portable-executable"
+"text/x-shellscript" = "application/x-shellscript"
+
+[rules.archives]
+destination = "~/Downloads/Archives"
+mimes = [
+    "application/zip",
+    "application/gzip",
+    "application/x-gzip",
+    "application/x-tar",
+    "application/x-7z-compressed",
+    "application/x-rar-compressed",
+    "application/vnd.rar",
+    "application/x-xz",
+    "application/x-bzip2",
+    "application/zstd",
+    "application/x-lzip",
+    "application/x-lz4",
+]
+
+[rules.audio]
+destination = "~/Downloads/Audio"
+mimes = [
+    "audio/mpeg",
+    "audio/wav",
+    "audio/x-wav",
+    "audio/flac",
+    "audio/ogg",
+    "audio/mp4",
+    "audio/aac",
+    "audio/x-m4a",
+    "audio/webm",
+    "audio/aiff",
+    "audio/midi",
+]
+
+[rules.documents]
+destination = "~/Downloads/Documents"
+mimes = [
+    "application/pdf",
+    "text/plain",
+    "text/markdown",
+    "text/csv",
+    "text/rtf",
+    "application/rtf",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.ms-excel",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/vnd.ms-powerpoint",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "application/vnd.oasis.opendocument.text",
+    "application/vnd.oasis.opendocument.spreadsheet",
+    "application/vnd.oasis.opendocument.presentation",
+    "application/epub+zip",
+]
+extensions = [".md", ".csv", ".txt"]
+
+[rules.images]
+destination = "~/Downloads/Images"
+mimes = [
+    "image/png",
+    "image/jpeg",
+    "image/gif",
+    "image/webp",
+    "image/svg+xml",
+    "image/bmp",
+    "image/tiff",
+    "image/avif",
+    "image/heic",
+    "image/heif",
+    "image/x-icon",
+    "image/vnd.microsoft.icon",
+    "image/vnd.adobe.photoshop",
+]
+
+[rules.videos]
+destination = "~/Downloads/Videos"
+mimes = [
+    "video/mp4",
+    "video/x-matroska",
+    "video/webm",
+    "video/quicktime",
+    "video/x-msvideo",
+    "video/mpeg",
+    "video/ogg",
+    "video/x-flv",
+    "video/x-m4v",
+    "video/3gpp",
+]
+
+[rules.binaries]
+destination = "~/Downloads/Software/Binaries"
+mimes = [
+    "application/x-executable",
+    "application/x-elf",
+    "application/x-sharedlib",
+    "application/x-pie-executable",
+    "application/x-shellscript",
+    "application/vnd.microsoft.portable-executable",
+    "application/x-mach-binary",
+]
+extensions = [".appimage", ".sh"]
+
+[rules.installers]
+destination = "~/Downloads/Software/Installers"
+mimes = [
+    "application/vnd.debian.binary-package",
+    "application/x-rpm",
+    "application/x-iso9660-image",
+    "application/x-msi",
+    "application/x-ms-installer",
+    "application/x-apple-diskimage",
+    "application/vnd.android.package-archive",
+    "application/vnd.flatpak.ref",
+]
+extensions = [".pkg.tar.zst", ".pkg.tar.xz", ".pkg.tar.gz"]
